@@ -24,6 +24,53 @@
 
 ---
 
+## CampusHub — 校园综合服务平台（Django 课程项目）
+
+**技术栈：** Python 3.13、Django 5.2、SQLite / MySQL、Pillow、服务端模板、手写 CSS
+
+**项目链接：** https://github.com/Cwzsw-all/campushub
+
+**项目简介：**  
+基于 Django 5.2 的校园服务平台，包含院系与师生档案管理、服务建议板（带办理状态流转与历史留痕）、校园视角（图片发布、评论、点赞与收藏）四个模块，可本地一键运行。
+
+**核心工作：**
+
+- 设计四个 Django 应用（`core` / `accounts` / `suggestions` / `campusview`）及数据模型，使用迁移管理表结构变更。
+- 实现建议工单状态机 `待处理 → 处理中 → 已办结`：非法跳转在视图层拒绝，每次流转写入 `SuggestionAction`，办结必须填写处理结果。
+- 封装 `staff_required` 权限装饰器（未登录跳登录、非管理员返回 403），并支持「建议管理员」用户组参与办理。
+- 用 `transaction.atomic()` 包裹跨表写入、捕获 `IntegrityError` 返回友好提示；`PhotoReaction` 通过数据库唯一约束防止重复点赞/收藏；院系删除使用 `PROTECT` 防止误删关联档案。
+- 照片列表使用条件聚合 `Count(filter=Q(...))` 与批量查询，避免模板内 N+1 查询。
+- 将数据库连接、密钥、调试开关改为环境变量驱动，默认 SQLite 开箱即用，可切换 MySQL。
+
+**项目成果：**
+
+- 仓库公开 78 个文件（源码 + 截图 + README），`manage.py check` 无告警，全新 SQLite 库迁移成功，五个主要页面在本地开发服务器实测返回 200 并完成截图。
+
+---
+
+## 星盒 STARBOX（Starship Graybox）— Unity 太空舰队射击 / 空间站经营原型（个人项目）
+
+**技术栈：** Unity 2022.3（内置渲染管线）、C#、OnGUI、ShaderLab、JSON 数据驱动、WebGL、Git
+
+**项目链接：** https://github.com/Cwzsw-all/starship-graybox
+
+**项目简介：**  
+从纯灰盒（图元拼接）起步的太空舰队射击与空间站经营原型，逐步迭代为包含多舰型、武器与敌舰 AI、僚机编队指挥、空间站建造、行星探索、剧情分支、存档、键位重绑定与移动端触控适配的可玩版本。
+
+**核心工作：**
+
+- 编写 110 个运行时 C# 脚本（约 2.4 万行），覆盖飞行控制、武器与弹道对象池、敌舰 AI 与波次、3 槽僚机编队指挥、经济与改造、空间站建造、行星分层渲染与扫描知识、三幕剧情与决策卡、存档与输入重绑定。
+- 编写 25 个编辑器管线脚本（约 4,500 行），实现程序化场景搭建、资产导入后处理、WebGL 打包、舰型与行星资源装配。
+- 编写 7 个自定义 Shader（行星表面 / 云层 / 环 / 大气、星云、Bloom、SkySphere），并用 18 个 JSON 文件做数据驱动配置。
+- 完成 WebGL 与移动端适配：虚拟摇杆与触摸层、强制横屏、CJK 字体打包、触摸命中校准、指针锁；通过浏览器注入原生 `TouchEvent` 复现并修复「恒开火」「菜单空白」等缺陷。
+- 采用报告驱动开发：每个阶段输出基线、验收或复盘文档，记录问题、根因、修复与可复现命令。
+
+**项目成果：**
+
+- 公开仓库收录 333 个文件：源码、7 个 Shader、18 个数据配置、14 份设计 / 验收 / 复盘文档、13 张实机截图与设计 / 概念图；已完成软件著作权申请材料准备（材料本身不公开）。
+
+---
+
 ## 英文简历版（可选）
 
 **debao AI Workbench — Personal AI Workbench (Personal Project)**  
@@ -34,6 +81,18 @@
 - Debugged a web-search routing failure caused by knowledge-base shortcut hijacking and Chinese query tokenization; added intent detection, planner override and query rewriting, verified with regression cases.
 - Benchmarked and retired local 4B/9B LLMs on a CPU-only laptop, migrated chat/vision to gateway, freed ~20GB disk, and retained voice wake/ASR components.
 
+**CampusHub — Django Campus Service Platform (Course Project)**  
+*Python, Django 5.2, SQLite/MySQL, Pillow, server-side templates*
+
+- Built four Django apps covering department & profile management, a suggestion board with a strict pending → processing → done state machine and action history, and a campus photo feed with likes/favorites.
+- Added a `staff_required` permission decorator, atomic cross-table writes with `IntegrityError` handling, DB unique constraints for reactions, `PROTECT` foreign keys, and aggregate queries to avoid N+1.
+
+**STARBOX / Starship Graybox — Unity Space Fleet Shooter & Station Builder Prototype (Personal Project)**  
+*Unity 2022.3, C#, OnGUI, ShaderLab, JSON-driven data, WebGL*
+
+- Developed 110 runtime C# scripts (~24k lines) and 25 editor pipeline scripts (~4.5k lines) covering flight, weapons with projectile pooling, enemy AI and waves, 3-slot wingman command, economy/refit, station building, planet exploration, branching story, save system and key rebinding.
+- Wrote 7 custom shaders (planet surface/cloud/ring/atmosphere, nebula, bloom, sky sphere), drove content with 18 JSON data files, and adapted the build to WebGL/mobile touch input; documented each milestone with design, acceptance and postmortem reports.
+
 ---
 
 ## 面试可讲点
@@ -43,3 +102,6 @@
 3. 搜索路由为什么会被本地知识库劫持？怎么设计兜底与回归用例？
 4. 本地模型什么情况下值得保留？如何用数据做退役决策？
 5. 个人项目涉及账号/密钥/设备时，如何做安全边界与脱敏？
+6. 建议板的工单状态机为什么放在视图层校验而不是只靠前端？如何保证流转历史可追溯？
+7. Unity 项目里为什么坚持 OnGUI + 内置管线？WebGL 移动端适配踩过哪些坑（CJK 字体、触摸命中、强制横屏）？
+8. 一个 2.4 万行的单人项目如何用「报告驱动」控制复杂度、避免回归？

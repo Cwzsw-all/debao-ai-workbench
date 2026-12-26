@@ -68,6 +68,8 @@ flowchart TD
 ## 相关项目
 
 - [multi-agent-3d-scene](https://github.com/Cwzsw-all/multi-agent-3d-scene)：由上述多代理流程实际产出的最小可运行 3D 地形场景，包含规划、实现、审查、返工和真实浏览器验收记录。
+- [campushub](https://github.com/Cwzsw-all/campushub)：Django 5.2 校园综合服务平台（院系与师生档案、服务建议板工单流转、校园相册点赞收藏），含权限边界、事务与状态机设计。
+- [starship-graybox](https://github.com/Cwzsw-all/starship-graybox)：Unity 2022.3 太空舰队射击 / 空间站经营原型「星盒 STARBOX」，110 个运行时 C# 脚本、自定义 Shader、数据驱动配置与 14 份设计与验收文档。
 
 ## 技术栈
 
